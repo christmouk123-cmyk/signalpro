@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>SignalPro | Plateforme Officielle</title>
+  <style>
+    :root{--bg:#090d16;--c1:#111827;--c2:#1a2234;--bd:#243047;--tx:#f3f4f6;--mt:#9ca3af;--ac:#10b981;--gd:#f59e0b;--rd:#ef4444;--bl:#3b82f6;--pr:#8b5cf6}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+    body{background:var(--bg);color:var(--tx);padding-bottom:74px}
+    header{position:sticky;top:0;z-index:40;background:rgba(9,13,22,.95);border-bottom:1px solid var(--bd);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+    .b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:700}
+    .bg{background:#064e3b;color:#34d399}.bo{background:#451a03;color:#fbbf24}.br{background:#450a0a;color:#f87171}.bb{background:#172554;color:#60a5fa}.bp{background:#2e1065;color:#c084fc}
+    .btn{border:none;border-radius:9px;padding:8px 12px;font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+    .bp1{background:var(--ac);color:#04120c}.bo1{background:var(--c2);color:var(--tx);border:1px solid var(--bd)}.bg1{background:var(--gd);color:#1a1000}.bd1{background:var(--rd);color:#fff}.bs{padding:5px 9px;font-size:.74rem}
+    .wrap{max-width:1120px;margin:auto;padding:12px}
+    nav{position:fixed;bottom:0;left:0;right:0;z-index:45;background:#111827;border-top:1px solid var(--bd);display:flex;overflow-x:auto;justify-content:space-around;padding:6px 2px}
+    nav button{background:none;border:none;color:var(--mt);font-size:.66rem;font-weight:700;padding:4px 6px;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;align-items:center}
+    nav button.act{color:var(--ac)}
+    @media(min-width:840px){nav{position:static;border:none;background:none;margin-bottom:14px;gap:6px;justify-content:flex-start}nav button{background:var(--c1);border:1px solid var(--bd);border-radius:9px;padding:8px 12px;font-size:.82rem;flex-direction:row}nav button.act{background:var(--ac);color:#04120c}body{padding-bottom:20px}}
+    .g{display:grid;gap:11px}.g2{grid-template-columns:repeat(auto-fit,minmax(275px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+    .c{background:var(--c1);border:1px solid var(--bd);border-radius:13px;padding:13px}.cs{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:10px}
+    .mt{color:var(--mt);font-size:.82rem}.tit{font-size:1.12rem;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.kpi{font-size:1.45rem;font-weight:800;margin-top:3px}
+    .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px}.tab{background:var(--c2);border:1px solid var(--bd);color:var(--mt);padding:5px 10px;border-radius:99px;font-size:.77rem;font-weight:600;cursor:pointer;white-space:nowrap}.tab.act{background:#064e3b;color:var(--ac);border-color:var(--ac)}
+    .inp,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:8px 10px;border-radius:8px;font-size:.87rem}.fld{margin-bottom:8px}.fld label{display:block;font-size:.74rem;color:var(--mt);margin-bottom:3px}
+    .rb{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.pbox{background:var(--c2);border:1px dashed var(--bd);border-radius:9px;padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+    .cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:7px;max-height:360px;overflow-y:auto}.gt{background:var(--c2);border:1px solid var(--bd);border-radius:9px;padding:8px;cursor:pointer}.gt.sel{border-color:var(--ac)}
+    .gb{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:240px;margin:10px auto}.cell{aspect-ratio:1;border-radius:7px;background:var(--bg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:700}.cell.sf{background:#064e3b;border-color:var(--ac);color:var(--ac)}
+    .cm{text-align:center;padding:15px;border-radius:11px;background:#071f18;border:1px solid var(--ac);margin:8px 0}.cv{font-size:2rem;font-weight:900;color:var(--ac)}
+    .balls{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.ball{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--ac);color:#04120c}.ball.bn{background:var(--gd);color:#1a1000}
+    .pw{width:100%;height:9px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--bd)}.pb{height:100%;background:var(--ac)}
+    .mb{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:80;display:none;align-items:center;justify-content:center;padding:12px}.mb.open{display:flex}.mod{background:var(--c1);border:1px solid var(--bd);border-radius:14px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;padding:16px}
+    .tb{position:fixed;top:62px;right:12px;z-index:95;display:flex;flex-direction:column;gap:7px;max-width:310px}.toast{background:var(--c2);border-left:4px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:.82rem}
+    .hid{display:none !important}.rec{border:2px solid var(--gd)}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="font-weight:800;font-size:1.05rem;">⚡ Signal<span style="color:var(--ac)">Pro</span> <span class="b bg" id="hPlan">GRATUIT</span></div>
+    <div style="display:flex;gap:5px;">
+      <button class="btn bo1 bs" onclick="reqNotif()">🔔</button>
+      <button class="btn bg1 bs" onclick="go('plans')">👑 VIP</button>
+      <button class="btn bp1 bs" id="authBtn" onclick="openM('authM')">Connexion</button>
+    </div>
+  </header>
+  <div class="tb" id="tbox"></div>
 
+  <main class="wrap">
+    <nav id="nav">
+      <button class="act" data-v="dash" onclick="go('dash')">🏠<span>Accueil</span></button>
+      <button data-v="sports" onclick="go('sports')">⚽<span>Sports</span></button>
+      <button data-v="casino" onclick="go('casino')">🎰<span>Casino</span></button>
+      <button data-v="lottery" onclick="go('lottery')">🎱<span>Loterie</span></button>
+      <button data-v="trading" onclick="go('trading')">📈<span>Trading</span></button>
+      <button data-v="budget" onclick="go('budget')">🧮<span>Budget</span></button>
+      <button data-v="plans" onclick="go('plans')">💳<span>Plans</span></button>
+      <button data-v="admin" onclick="go('admin')">🛠️<span>Admin</span></button>
+    </nav>
+
+    <section id="v-dash" class="view">
+      <div class="c" style="margin-bottom:12px;background:#0c1f1a;">
+        <span class="b bg">PLATEFORME LIVE • API-FOOTBALL v3</span>
+        <h2 style="margin:6px 0 4px;">Pronostics & Signaux en direct</h2>
+        <p class="mt" style="margin-bottom:10px;">6 Sports + Score Exact • 120 Casino • 26 Loteries • 25 Trading • Mobile Money & Crypto.</p>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;"><button class="btn bp1" onclick="go('sports')">Voir les pronos</button><button class="btn bo1" onclick="refreshLive()">🔄 Scores Live</button></div>
+      </div>
+      <div class="g g4" style="margin-bottom:12px;">
+        <div class="c"><div class="mt">Vérifiés</div><div class="kpi" id="kTot">0</div></div>
+        <div class="c"><div class="mt">Gagnés</div><div class="kpi" style="color:var(--ac)" id="kWon">0</div></div>
+        <div class="c"><div class="mt">Réussite</div><div class="kpi" style="color:var(--gd)" id="kRate">0%</div></div>
+        <div class="c"><div class="mt">Catalogue</div><div class="kpi" style="color:var(--bl)">120/26/25</div></div>
+      </div>
+      <div class="tit">🔥 Matchs du jour <button class="btn bo1 bs" onclick="go('sports')">Tout voir →</button></div>
+      <div class="g g2" id="dPrev"></div>
+    </section>
+
+    <section id="v-sports" class="view hid">
+      <div class="tit"><span>⚽ Sports & Score Exact</span><div><button class="btn bo1 bs" onclick="refreshLive()">🔄 Live</button> <span class="b bg" id="sCnt">0/0</span></div></div>
+      <div class="tabs" id="sTabs"></div><div class="g g2" id="sList"></div>
+    </section>
+
+    <section id="v-casino" class="view hid">
+      <div class="tit"><span>🎰 Casino (120 Jeux)</span><span class="b bo" id="cTimer">Prêt</span></div>
+      <div class="g g2">
+        <div class="c"><div class="fld"><input class="inp" id="cSearch" placeholder="🔍 Chercher..." oninput="rCas()" /></div><div class="tabs" id="cTabs"></div><div class="cl" id="cList"></div></div>
+        <div class="c"><div class="rb"><div><span class="b bp" id="gCat"></span><h3 id="gName"></h3></div><button class="btn bp1" onclick="genCas()">⚡ Signal</button></div><div id="cVis"></div><div class="mt" id="cMeta"></div><div id="cHist" style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;"></div></div>
+      </div>
+    </section>
+
+    <section id="v-lottery" class="view hid">
+      <div class="tit"><span>🎱 Loterie (26 Pays)</span><span class="b bb">Équilibré</span></div>
+      <div class="g g2">
+        <div class="c"><div class="fld"><label>Loterie</label><select id="lSel" onchange="genLot()"></select></div><p class="mt" id="lDesc" style="margin-bottom:10px;"></p><button class="btn bp1" style="width:100%" onclick="genLot()">🎲 Générer</button></div>
+        <div class="c"><h3 id="lTit"></h3><div class="balls" id="lBalls"></div><div class="cs" id="lStats"></div></div>
+      </div>
+    </section>
+
+    <section id="v-trading" class="view hid">
+      <div class="tit"><span>📈 Trading (25 Marchés)</span><span class="b bg">Crypto • Forex • Or</span></div>
+      <div class="tabs" id="tTabs"></div><div class="g g3" id="tList"></div>
+    </section>
+
+    <section id="v-budget" class="view hid">
+      <div class="tit"><span>🧮 Calculateurs & Budget</span><span class="b bo">Règle 1–2%</span></div>
+      <div class="g g2">
+        <div class="c"><h3>📊 Calculateur (4 cotes)</h3><div class="g g2" style="margin:8px 0;"><div class="fld"><label>Mise</label><input class="inp" type="number" id="cStk" value="5000" oninput="cCalc()"></div><div class="fld"><label>Cote 1</label><input class="inp" type="number" step="0.01" id="o1" value="1.75" oninput="cCalc()"></div><div class="fld"><label>Cote 2</label><input class="inp" type="number" step="0.01" id="o2" value="1.5" oninput="cCalc()"></div><div class="fld"><label>Cote 3</label><input class="inp" type="number" step="0.01" id="o3" oninput="cCalc()"></div><div class="fld"><label>Cote 4</label><input class="inp" type="number" step="0.01" id="o4" oninput="cCalc()"></div></div><div class="cs rb" id="cRes"></div></div>
+        <div class="c"><h3>🛡️ Mon Budget</h3><div class="g g2" style="margin:8px 0;"><div class="fld"><label>Capital</label><input class="inp" type="number" id="bCap" value="100000" onchange="saveB()"></div><div class="fld"><label>Objectif</label><input class="inp" type="number" id="bGol" value="15000" onchange="saveB()"></div></div><div class="cs" id="rSug" style="margin-bottom:8px;"></div><div class="rb" style="margin-bottom:5px;"><span class="mt"><b id="bCur">0</b> / <b id="bGtx">15000</b></span><span class="b bg" id="bSt">0%</span></div><div class="pw"><div class="pb" id="bBar" style="width:0%"></div></div><div class="g g2" style="margin-top:9px;"><input class="inp" type="number" id="bAmt" value="5000"><div style="display:flex;gap:5px;"><button class="btn bp1" style="flex:1" onclick="logB(1)">+Gain</button><button class="btn bd1" style="flex:1" onclick="logB(-1)">-Perte</button></div></div><button class="btn bo1 bs" style="margin-top:7px;" onclick="rstB()">↺ Reset</button></div>
+      </div>
+    </section>
+
+    <section id="v-plans" class="view hid">
+      <div class="tit"><span>💳 Abonnements</span><div><button class="btn bs bp1" id="uBtn" onclick="setCur('USD')">$ USD</button> <button class="btn bs bo1" id="fBtn" onclick="setCur('FCFA')">FCFA</button></div></div>
+      <div class="g g4" id="pGrid"></div>
+    </section>
+
+    <section id="v-admin" class="view hid">
+      <div class="tit"><span>🛠️ Admin</span><span class="b br">Direct</span></div>
+      <div id="aLock" class="c" style="max-width:360px;"><div class="fld"><label>Mot de passe (défaut: admin123)</label><input class="inp" type="password" id="aPass"></div><button class="btn bp1" onclick="admUnlock()">Déverrouiller</button></div>
+      <div id="aBox" class="hid">
+        <div class="c" style="margin-bottom:11px;"><h3>⚽ API-Football v3</h3><div class="g g2" style="margin-top:8px;"><input class="inp" id="apiKey" placeholder="Clé API-Football"><div style="display:flex;gap:6px;"><button class="btn bo1" onclick="saveKey()">💾 Sauver</button><button class="btn bp1" onclick="impApi()">⚡ Importer 5 matchs</button></div></div></div>
+        <div class="c" style="margin-bottom:11px;"><h3>💰 Paiements à valider</h3><div id="aPays" class="g g2" style="margin-top:8px;"></div></div>
+        <div class="g g2">
+          <form class="c" onsubmit="pubM(event)"><h3>➕ Match</h3><div class="g g2" style="margin:8px 0;"><select id="mSp"><option>Football</option><option>Basketball</option><option>Hockey</option><option>Handball</option><option>Volleyball</option><option>Rugby</option></select><input class="inp" id="mLg" value="Ligue 1 • 20:45" required><input class="inp" id="mHm" placeholder="Domicile" required><input class="inp" id="mAw" placeholder="Extérieur" required><input class="inp" id="mTp" placeholder="Conseil" required><input class="inp" type="number" step="0.01" id="mOd" value="1.80" required><input class="inp" id="mEx" value="2 - 1" required><select id="mVp"><option value="false">Public</option><option value="true">VIP</option></select></div><button class="btn bp1">Publier</button></form>
+          <form class="c" onsubmit="pubT(event)"><h3>📈 Trading</h3><div class="g g2" style="margin:8px 0;"><input class="inp" id="tAs" value="BTC/USDT" required><select id="tCt"><option>Crypto</option><option>Forex</option><option>Matières</option></select><select id="tDr"><option>BUY</option><option>SELL</option></select><input class="inp" id="tEn" value="96500" required><input class="inp" id="tTp" value="99000" required><input class="inp" id="tSl" value="95200" required><input class="inp" id="tRr" value="1:2.0" required><input class="inp" id="tLv" value="10x" required></div><button class="btn bp1">Publier</button></form>
+        </div>
+        <div class="c" style="margin-top:11px;"><h3>✅ Scores finaux</h3><div id="aMts" class="g g2" style="margin-top:8px;"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mb" id="authM"><div class="mod">
+    <div class="rb" style="margin-bottom:10px;"><h3>👤 Compte</h3><button class="btn bs bo1" onclick="closeM('authM')">✕</button></div>
+    <div class="tabs"><button class="tab act" onclick="setAM('login',this)">Connexion</button><button class="tab" onclick="setAM('register',this)">Créer</button></div>
+    <form onsubmit="subAuth(event)"><div class="fld hid" id="aNameW"><label>Nom</label><input class="inp" id="aName"></div><div class="fld"><label>Téléphone / Email</label><input class="inp" id="aCont" required></div><div class="fld"><label>Mot de passe</label><input class="inp" type="password" id="aPw" required></div><button class="btn bp1" style="width:100%" id="aSubB">Connexion</button></form>
+    <div id="logZ" class="hid" style="margin-top:10px;"><button class="btn bd1" style="width:100%" onclick="logout()">Déconnexion</button></div>
+  </div></div>
+
+  <div class="mb" id="payM"><div class="mod">
+    <div class="rb" style="margin-bottom:8px;"><h3 id="pTit"></h3><button class="btn bs bo1" onclick="closeM('payM')">✕</button></div>
+    <p class="mt" id="pAmt" style="margin-bottom:10px;"></p>
+    <div class="tabs"><button type="button" class="tab act" onclick="selPM('Mobile Money',this)">📱 Mobile Money</button><button type="button" class="tab" onclick="selPM('Carte',this)">💳 Carte</button><button type="button" class="tab" onclick="selPM('Crypto',this)">🪙 Crypto</button></div>
+    <form onsubmit="subPay(event)"><div id="pFlds"></div><button class="btn bg1" style="width:100%;margin-top:8px;">Envoyer</button></form>
+  </div></div>
+
+  <script>
+    const CAS=[...'Aviator,Lucky Jet,JetX,Spaceman,Rocket X,Space XY,Crash X,Zeppelin,Cash or Crash,Aviatrix,F777 Fighter,Magnify Man,Limbo XY,Balloon,Astro,Rocketon,Skyward,Big Bass Crash,High Flyer,Speed & Cash'.split(',').map((n,i)=>({id:i+1,n,c:'Crash'})),...'Mines,Apple of Fortune,Chicken Road,Towers,Minefield,Goal,Gems & Mines,Turbo Mines,Crypto Mines,Under and Over 7,Stairs,Kamikaze,Crystal,Thimbles,Witch,Swamp Land,Gold of West,Dragon Gold,Wild West Mines,Royal Mines,Bomb Squad,Treasure Hunt,Lucky Stairs,Magic Chests,Island Mines,Jungle Mines,Neon Mines,Cyber Towers,Diamond Grid,Safe Path'.split(',').map((n,i)=>({id:i+21,n,c:'Grilles'})),...'Lightning Roulette,21 Blackjack,Baccarat Pro,Mega Wheel,Crazy Time,Monopoly Live,Dice Duel,Sic Bo,Dragon Tiger,Andar Bahar,Teen Patti,Poker 6+,European Roulette,Speed Roulette,VIP Blackjack,Dream Catcher,CandyLand,Funky Time,Mega Ball,Deal or No Deal,Football Studio,Red Dog,Casino Holdem,Caribbean Stud,Three Card Poker,War of Bets,Wheel of Fortune,Craps Live,Fan Tan,Bac Bo,21 Burn,Hi-Lo Switch,Solitaire,Lucky 7 Live,Lucky 5'.split(',').map((n,i)=>({id:i+51,n,c:'Live'})),...'Plinko,Plinko XY,Keno Express,Gates of Olympus,Sweet Bonanza,Sugar Rush,Book of Dead,Starburst,Big Bass Bonanza,Wolf Gold,Fruit Party,The Dog House,Wanted Dead,Razor Shark,Money Train 4,Penalty Shoot-Out,Heads & Tails,Dice Twice,Rock Paper,Scratch Match,Wheel X,Spin2Win,Hot Shots,100x Crypto,Lucky Dice,Coin Flip,Keno Pop,Turbo Plinko,HiLo,Mini Roulette,Cappadocia,Bayraktar,Goblin Run,Mriya,Pawsome Plinko'.split(',').map((n,i)=>({id:i+86,n,c:'Instant'}))];
+    const LOTS=[['Loto Bonheur 5/90','Côte d\'Ivoire',5,90,0],['Congo Loto 5/90','Congo-Brazzaville',5,90,0],['Sénégal Loto','Sénégal',5,90,0],['Loto Cameroun','Cameroun',5,90,0],['Bénin Loto','Bénin',5,90,0],['Togo Loto','Togo',5,90,0],['Ghana National','Ghana',5,90,0],['Baba Ijebu','Nigeria',5,90,0],['Maroc Loto','Maroc',6,49,0],['SA PowerBall','Afrique du Sud',5,50,20],['Kenya Lotto','Kenya',6,49,0],['EuroMillions','Europe',5,50,12],['EuroJackpot','Europe',5,50,12],['Loto France','France',5,49,10],['Powerball','USA',5,69,26],['Mega Millions','USA',5,70,25],['UK Lotto','UK',6,59,0],['SuperEnalotto','Italie',6,90,0],['La Primitiva','Espagne',6,49,9],['6aus49','Allemagne',6,49,9],['Lotto 6/49','Canada',6,49,0],['Mega-Sena','Brésil',6,60,0],['OZ Lotto','Australie',7,47,0],['Loto 6','Japon',6,43,0],['Swiss Loto','Suisse',6,42,6],['Belgique Lotto','Belgique',6,45,0]].map(([n,c,k,m,b],i)=>({id:i+1,n,c,k,m,b}));
+    const PLANS=[{id:'GRATUIT',n:'Gratuit',usd:0,fcfa:0,d:'Public & outils',f:['Pronos publics','Calculs 4 cotes','Budget 1-2%']},{id:'STANDARD',n:'Standard',usd:15,fcfa:9000,d:'Sports + Casino',f:['6 Sports + Score Exact','120 Casino','26 Loteries']},{id:'VIP PRO',n:'VIP Pro',usd:35,fcfa:21000,rec:1,d:'Tout + Trading VIP',f:['Tout Standard','25 Trading VIP','Alertes live']},{id:'ELITE',n:'Élite Annuel',usd:199,fcfa:120000,d:'1 an illimité',f:['Tout illimité 1 an','Support VIP','-50%']}];
+    let S={tok:localStorage.getItem('sp_tok')||'',adm:sessionStorage.getItem('sp_adm')||'',user:null,plan:'GRATUIT',matches:[],trading:[],bud:JSON.parse(localStorage.getItem('sp_bud')||'{"cap":100000,"gol":15000,"cur":0,"al":false}'),sf:'Tous',cc:'Tous',sg:CAS[0],ch:[],tf:'Tous',cur:'USD',pp:'VIP PRO',pm:'Mobile Money',am:'login'};
+    const $=id=>document.getElementById(id), toast=m=>{const e=document.createElement('div');e.className='toast';e.textContent=m;$('tbox').appendChild(e);setTimeout(()=>e.remove(),4000)};
+    const openM=i=>$(i).classList.add('open'), closeM=i=>$(i).classList.remove('open'), reqNotif=()=>'Notification'in window&&Notification.requestPermission().then(p=>toast(p==='granted'?'✅ Alertes OK':'Refusé'));
+    const go=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.add('hid'));$('v-'+id).classList.remove('hid');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.v===id))};
+    async function api(u,o={}){const h={'Content-Type':'application/json',...(o.headers||{})};if(S.tok)h.Authorization='Bearer '+S.tok;if(S.adm)h['x-admin-pass']=S.adm;const r=await fetch(u,{...o,headers:h}),j=await r.json();if(!r.ok)throw new Error(j.error||'Erreur');return j}
+    async function sync(){try{const d=await api('/api/state');S.user=d.user;S.plan=d.plan;S.matches=d.matches;S.trading=d.trading;rAll()}catch(e){toast(e.message)}}
+    const mkTabs=(id,arr,fn)=>$(id).innerHTML=arr.map((x,i)=>`<button class="tab ${i?'':'act'}" onclick="${fn}('${x}',this)">${x}</button>`).join('');
+
+    window.addEventListener('DOMContentLoaded',()=>{
+      if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+      mkTabs('sTabs',['Tous','Football','Basketball','Hockey','Handball','Volleyball','Rugby'],'fSport');
+      mkTabs('cTabs',['Tous','Crash','Grilles','Live','Instant'],'fCas');
+      mkTabs('tTabs',['Tous','Crypto','Forex','Matières'],'fTr');
+      $('lSel').innerHTML=LOTS.map(l=>`<option value="${l.id}">${l.c} — ${l.n}</option>`).join('');
+      sync();cCalc();rBud();if(S.adm)admLoad();setInterval(sync,30000);
+    });
+
+    function rAll(){$('hPlan').textContent=S.plan;$('authBtn').textContent=S.user?S.user.name:'Connexion';$('logZ').classList.toggle('hid',!S.user);rSports();rCas();selCas(S.sg.id,0);genLot();rTr();rPlans();rAdmM()}
+    function fSport(s,b){S.sf=s;b.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');rSports()}
+    const mHtml=m=>`<div class="c"><div class="rb mt" style="font-size:.75rem;margin-bottom:5px;"><span>${m.sport} • ${m.league} ${m.fixtureId?'<span class="b bb">API</span>':''}</span><span class="b ${m.status==='Gagné'?'bg':m.status==='Perdu'?'br':'bo'}">${m.status}</span></div><div class="rb" style="font-weight:800;margin-bottom:7px;"><span>${m.home} vs ${m.away}</span><span class="b bb">${m.finalScore}</span></div><div class="pbox"><div><div class="mt" style="font-size:.7rem;">Conseil</div><b>${m.tip}</b></div><div><div class="mt" style="font-size:.7rem;">Score Exact</div><b style="color:var(--gd)">${m.exact}</b></div><span class="b bg">${Number(m.odd).toFixed(2)}</span></div></div>`;
+    function rSports(){const f=S.matches.filter(m=>m.status==='Gagné'||m.status==='Perdu'),w=S.matches.filter(m=>m.status==='Gagné').length,r=f.length?Math.round(w/f.length*100):0;$('kTot').textContent=f.length;$('kWon').textContent=w;$('kRate').textContent=r+'%';$('sCnt').textContent=`${w}/${f.length} (${r}%)`;$('sList').innerHTML=(S.sf==='Tous'?S.matches:S.matches.filter(m=>m.sport===S.sf)).map(mHtml).join('');$('dPrev').innerHTML=S.matches.slice(0,4).map(mHtml).join('')}
+    async function refreshLive(){try{const r=await api('/api/football/refresh-live',{method:'POST'});toast(r.cached?'Déjà à jour':`🔄 ${r.updated} score(s)`);sync()}catch(e){toast(e.message)}}
+
+    function fCas(c,b){S.cc=c;b.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');rCas()}
+    function rCas(){const q=$('cSearch').value.toLowerCase();$('cList').innerHTML=CAS.filter(g=>(S.cc==='Tous'||g.c===S.cc)&&g.n.toLowerCase().includes(q)).map(g=>`<div class="gt ${S.sg.id===g.id?'sel':''}" onclick="selCas(${g.id},1)"><span class="b bp">${g.c}</span><div style="font-weight:700;font-size:.82rem;margin-top:4px;">${g.n}</div></div>`).join('')}
+    function selCas(id,g){S.sg=CAS.find(x=>x.id===id)||CAS[0];$('gCat').textContent=S.sg.c;$('gName').textContent=S.sg.n;rCas();if(g)genCas()}
+    let ct=null;
+    function genCas(){const g=S.sg,v=$('cVis');let l='';if(g.c==='Crash'){l=(1.45+Math.random()*2.8).toFixed(2)+'x';v.innerHTML=`<div class="cm"><div class="mt">Retrait</div><div class="cv">${l}</div></div>`}else if(g.c==='Grilles'){const s=new Set();while(s.size<5)s.add(Math.floor(Math.random()*25));l='5 cases';v.innerHTML=`<div class="gb">${Array.from({length:25},(_,i)=>`<div class="cell ${s.has(i)?'sf':''}">${s.has(i)?'⭐':'·'}</div>`).join('')}</div>`}else{l=['Banquier/Rouge','Pair & Passe','1ère Douzaine','Zone x2.4','+ de 7'][Math.floor(Math.random()*5)];v.innerHTML=`<div class="cm"><div style="font-size:1.4rem;font-weight:800;color:var(--gd)">${l}</div></div>`}S.ch=[`${g.n}: ${l}`,...S.ch].slice(0,5);$('cHist').innerHTML=S.ch.map(h=>`<span class="b bb">${h}</span>`).join('');$('cMeta').textContent=new Date().toLocaleTimeString();let s=45;clearInterval(ct);ct=setInterval(()=>{s--;$('cTimer').textContent=s>0?s+'s':'Prêt';if(s<=0)clearInterval(ct)},1000)}
+
+    function genLot(){const l=LOTS.find(x=>x.id===(+$('lSel').value||1))||LOTS[0];$('lDesc').textContent=`${l.c} • ${l.k}/${l.m}`+(l.b?` + Bonus 1-${l.b}`:'');$('lTit').textContent=l.n;let a=[];for(let t=0;t<40;t++){const s=new Set();while(s.size<l.k)s.add(1+Math.floor(Math.random()*l.m));a=[...s].sort((x,y)=>x-y);if(a.filter(n=>n>31).length>=2||l.m<=35)break}$('lBalls').innerHTML=a.map(n=>`<div class="ball">${n}</div>`).join('')+(l.b?`<div class="ball bn">${1+Math.floor(Math.random()*l.b)}</div>`:'');const e=a.filter(n=>n%2===0).length,h=a.filter(n=>n>l.m/2).length;$('lStats').innerHTML=`Pair/Impair: <b>${e}/${l.k-e}</b> • Bas/Haut: <b>${l.k-h}/${h}</b> • Hors-dates(>31): <b>${a.filter(n=>n>31).length}</b>`}
+    function fTr(c,b){S.tf=c;b.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');rTr()}
+    function rTr(){$('tList').innerHTML=(S.tf==='Tous'?S.trading:S.trading.filter(t=>t.cat===S.tf)).map(t=>`<div class="c"><div class="rb" style="margin-bottom:7px;"><b>${t.asset}</b><span class="b ${t.dir==='BUY'?'bg':'br'}">${t.dir} ${t.lev}</span></div><div class="g g2" style="font-size:.8rem;"><div>Entrée: <b>${t.entry}</b></div><div>TP: <b style="color:var(--ac)">${t.tp}</b></div><div>SL: <b style="color:var(--rd)">${t.sl}</b></div><div>R:R: <b style="color:var(--gd)">${t.rr}</b></div></div></div>`).join('')}
+
+    function cCalc(){const s=+$('cStk').value||0,tot=['o1','o2','o3','o4'].map(i=>+$($(i).id).value).filter(v=>v>0).reduce((a,b)=>a*b,1);$('cRes').innerHTML=`<div>Cote: <b>${tot.toFixed(2)}</b></div><div>Gain: <b style="color:var(--ac)">${(s*tot).toLocaleString()}</b></div><div>Net: <b style="color:var(--gd)">+${(s*tot-s).toLocaleString()}</b></div>`}
+    function saveB(){S.bud.cap=+$('bCap').value||0;S.bud.gol=Math.max(1,+$('bGol').value||1);S.bud.al=false;localStorage.setItem('sp_bud',JSON.stringify(S.bud));rBud()}
+    function logB(g){S.bud.cur+=g*Math.abs(+$('bAmt').value||0);localStorage.setItem('sp_bud',JSON.stringify(S.bud));rBud()}
+    function rstB(){S.bud.cur=0;S.bud.al=false;localStorage.setItem('sp_bud',JSON.stringify(S.bud));rBud()}
+    function rBud(){$('bCap').value=S.bud.cap;$('bGol').value=S.bud.gol;$('rSug').innerHTML=`Règle 1–2%: <b>${Math.round(S.bud.cap*.01).toLocaleString()}</b> - <b>${Math.round(S.bud.cap*.02).toLocaleString()}</b>`;const p=Math.max(0,Math.min(100,S.bud.cur/Math.max(1,S.bud.gol)*100));$('bCur').textContent=S.bud.cur.toLocaleString();$('bGtx').textContent=S.bud.gol.toLocaleString();$('bBar').style.width=p+'%';const b=$('bSt');if(S.bud.cur>=S.bud.gol){b.className='b bo';b.textContent='🎯 Atteint';if(!S.bud.al){S.bud.al=true;localStorage.setItem('sp_bud',JSON.stringify(S.bud));toast('🎯 Objectif atteint !')}}else{b.className='b bg';b.textContent=Math.round(p)+'%'}}
+
+    function setCur(c){S.cur=c;$('uBtn').className='btn bs '+(c==='USD'?'bp1':'bo1');$('fBtn').className='btn bs '+(c==='FCFA'?'bp1':'bo1');rPlans()}
+    function rPlans(){$('pGrid').innerHTML=PLANS.map(p=>`<div class="c ${p.rec?'rec':''}"><h3>${p.n}</h3><div class="kpi" style="color:var(--ac);margin:5px 0;">${S.cur==='USD'?'$'+p.usd:p.fcfa.toLocaleString()+' FCFA'}</div><p class="mt" style="margin-bottom:8px;">${p.d}</p><div style="font-size:.8rem;margin-bottom:10px;">${p.f.map(x=>'✅ '+x+'<br>').join('')}</div><button class="btn ${S.plan===p.id?'bo1':'bp1'}" style="width:100%" onclick="openPay('${p.id}')">${S.plan===p.id?'Actuel':'Choisir'}</button></div>`).join('')}
+    function openPay(pid){if(pid==='GRATUIT')return;if(!S.user){openM('authM');return toast('Connectez-vous d\'abord')}S.pp=pid;const p=PLANS.find(x=>x.id===pid);$('pTit').textContent=p.n;$('pAmt').textContent=`$${p.usd} (${p.fcfa.toLocaleString()} FCFA)`;selPM(S.pm);openM('payM')}
+    function selPM(m,b){S.pm=m;if(b){b.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));b.classList.add('act')}$('pFlds').innerHTML=m==='Mobile Money'?`<div class="fld"><label>Opérateur</label><select id="pOp"><option>MTN MoMo</option><option>Airtel Money</option><option>Orange Money</option><option>Wave</option><option>Moov</option></select></div><div class="fld"><label>Numéro / ID</label><input class="inp" id="pRef" required></div>`:m==='Carte'?`<div class="fld"><label>Email / Ref</label><input class="inp" id="pRef" required></div>`:`<div class="fld"><label>Crypto</label><select id="pOp"><option>USDT</option><option>USDC</option><option>BNB</option><option>ETH</option><option>TRON</option><option>Polygon</option></select></div><div class="fld"><label>Hash / Adresse</label><input class="inp" id="pRef" required></div>`}
+    async function subPay(e){e.preventDefault();try{const r=await api('/api/pay/request',{method:'POST',body:JSON.stringify({plan:S.pp,method:S.pm,operator:$('pOp')?.value,reference:$('pRef').value})});closeM('payM');if(r.paymentUrl)location.href=r.paymentUrl;else toast(r.message)}catch(err){toast(err.message)}}
+
+    function setAM(m,b){S.am=m;b.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');$('aNameW').classList.toggle('hid',m==='login');$('aSubB').textContent=m==='login'?'Connexion':'Créer'}
+    async function subAuth(e){e.preventDefault();const n=$('aName').value.trim(),c=$('aCont').value.trim(),p=$('aPw').value;if(S.am==='register'&&!n)return toast('Nom requis');try{const r=await api('/api/'+S.am,{method:'POST',body:JSON.stringify({name:n,contact:c,password:p})});S.tok=r.token;localStorage.setItem('sp_tok',S.tok);closeM('authM');toast('Bienvenue '+r.user.name);sync()}catch(err){toast(err.message)}}
+    function logout(){S.tok='';localStorage.removeItem('sp_tok');closeM('authM');sync()}
+
+    async function admUnlock(){S.adm=$('aPass').value;try{await admLoad();sessionStorage.setItem('sp_adm',S.adm);sync()}catch(e){S.adm='';toast(e.message)}}
+    async function admLoad(){const d=await api('/api/admin/overview');$('aLock').classList.add('hid');$('aBox').classList.remove('hid');if(d.hasKey)$('apiKey').placeholder='Clé OK ✅';$('aPays').innerHTML=d.payments.length?d.payments.map(p=>`<div class="cs"><div class="rb"><b>${p.userName} (${p.plan})</b><span class="b ${p.status==='Validé'?'bg':'bo'}">${p.status}</span></div><div class="mt">${p.operator} • ${p.reference}</div>${p.status==='En attente'?`<div style="display:flex;gap:5px;margin-top:5px;"><button class="btn bp1 bs" onclick="actPay('${p.id}','approve')">✅ Valider</button><button class="btn bd1 bs" onclick="actPay('${p.id}','reject')">✕</button></div>`:''}</div>`).join(''):'<p class="mt">Aucun paiement</p>'}
+    async function actPay(id,action){await api('/api/admin/payment/'+id,{method:'POST',body:JSON.stringify({action})});admLoad();sync()}
+    async function saveKey(){await api('/api/admin/config',{method:'POST',body:JSON.stringify({apiFootballKey:$('apiKey').value})});toast('Clé sauvée ✅');admLoad()}
+    async function impApi(){toast('Import...');try{const r=await api('/api/admin/football/import',{method:'POST'});toast(`✅ ${r.added} match(s)`);sync()}catch(e){toast(e.message)}}
+    async function pubM(e){e.preventDefault();await api('/api/admin/matches',{method:'POST',body:JSON.stringify({sport:mSp.value,league:mLg.value,home:mHm.value,away:mAw.value,tip:mTp.value,odd:+mOd.value,exact:mEx.value,vip:mVp.value==='true'})});toast('Publié');e.target.reset();sync()}
+    async function pubT(e){e.preventDefault();await api('/api/admin/trading',{method:'POST',body:JSON.stringify({asset:tAs.value,cat:tCt.value,dir:tDr.value,entry:tEn.value,tp:tTp.value,sl:tSl.value,rr:tRr.value,lev:tLv.value,conf:90})});toast('Publié');sync()}
+    async function setM(id,status){await api('/api/admin/matches/'+id,{method:'PATCH',body:JSON.stringify({finalScore:$('ms-'+id).value,status})});toast('Validé');sync()}
+    function rAdmM(){if(!$('aMts')||!S.adm)return;$('aMts').innerHTML=S.matches.map(m=>`<div class="cs"><div class="rb" style="margin-bottom:5px;"><b>${m.home} vs ${m.away}</b><span class="b bo">${m.status}</span></div><div style="display:flex;gap:5px;"><input class="inp" id="ms-${m.id}" value="${m.finalScore==='En attente'?m.exact:m.finalScore}" style="max-width:95px"><button class="btn bp1 bs" onclick="setM(${m.id},'Gagné')">Gagné</button><button class="btn bd1 bs" onclick="setM(${m.id},'Perdu')">Perdu</button></div></div>`).join('')}
+  </script>
+</body>
+</html>
