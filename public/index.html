@@ -206,6 +206,6 @@
     async function pubT(e){e.preventDefault();await api('/api/admin/trading',{method:'POST',body:JSON.stringify({asset:tAs.value,cat:tCt.value,dir:tDr.value,entry:tEn.value,tp:tTp.value,sl:tSl.value,rr:tRr.value,lev:tLv.value,conf:90})});toast('Publié');sync()}
     async function setM(id,status){await api('/api/admin/matches/'+id,{method:'PATCH',body:JSON.stringify({finalScore:$('ms-'+id).value,status})});toast('Validé');sync()}
     function rAdmM(){if(!$('aMts')||!S.adm)return;$('aMts').innerHTML=S.matches.map(m=>`<div class="cs"><div class="rb" style="margin-bottom:5px;"><b>${m.home} vs ${m.away}</b><span class="b bo">${m.status}</span></div><div style="display:flex;gap:5px;"><input class="inp" id="ms-${m.id}" value="${m.finalScore==='En attente'?m.exact:m.finalScore}" style="max-width:95px"><button class="btn bp1 bs" onclick="setM(${m.id},'Gagné')">Gagné</button><button class="btn bd1 bs" onclick="setM(${m.id},'Perdu')">Perdu</button></div></div>`).join('')}
-  </script>
+  </script><script src="/pro.js"></script>
 </body>
 </html>
