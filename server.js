@@ -20,18 +20,8 @@ const INIT_TR=[
   ['NAS100','Matières','BUY','21420','21850','21230','1:2.2','15x',87]
 ].map(([asset,cat,dir,entry,tp,sl,rr,lev,conf])=>({asset,cat,dir,entry,tp,sl,rr,lev,conf}));
 
-const INIT_MT=[
-  {id:1,demo:1,sport:'Football',league:'Ligue 1 • 20:00',home:'PSG',away:'Lyon',tip:'PSG & +1.5 Buts',rule:'HOME',odd:1.68,exact:'3 - 1',finalScore:'3 - 1',status:'Gagné',vip:false},
-  {id:2,demo:1,sport:'Football',league:'Premier League • 17:30',home:'Arsenal',away:'Chelsea',tip:'Les 2 marquent',rule:'BTTS',odd:1.72,exact:'2 - 1',finalScore:'2 - 1',status:'Gagné',vip:false},
-  {id:3,demo:1,sport:'Basketball',league:'NBA • 22:00',home:'Celtics',away:'Heat',tip:'Celtics -5.5 pts',rule:'MANUAL',odd:1.85,exact:'118 - 109',finalScore:'En attente',status:'En cours',vip:true},
-  {id:4,demo:1,sport:'Hockey',league:'NHL • 20:00',home:'Oilers',away:'Flames',tip:'+5.5 Buts',rule:'MANUAL',odd:1.80,exact:'4 - 2',finalScore:'4 - 2',status:'Gagné',vip:false},
-  {id:5,demo:1,sport:'Handball',league:'LDC • 18:45',home:'Barcelone',away:'Kielce',tip:'Barcelone gagne',rule:'MANUAL',odd:1.55,exact:'33 - 28',finalScore:'33 - 28',status:'Gagné',vip:false},
-  {id:6,demo:1,sport:'Volleyball',league:'SuperLega • 19:00',home:'Perugia',away:'Trentino',tip:'+3.5 Sets',rule:'MANUAL',odd:1.62,exact:'3 - 1',finalScore:'En attente',status:'En cours',vip:true},
-  {id:7,demo:1,sport:'Rugby',league:'Top 14 • 21:00',home:'Toulouse',away:'La Rochelle',tip:'Toulouse gagne',rule:'MANUAL',odd:1.50,exact:'27 - 16',finalScore:'24 - 26',status:'Perdu',vip:false}
-];
-
 function readDB(){
-  if(!fs.existsSync(DBF)){const d={users:[],payments:[],matches:INIT_MT,trading:INIT_TR,apiFootballKey:process.env.APIFOOTBALL_KEY||'',lastSync:0};fs.writeFileSync(DBF,JSON.stringify(d,null,2));return d}
+  if(!fs.existsSync(DBF)){const d={users:[],payments:[],matches:[],trading:INIT_TR,apiFootballKey:process.env.APIFOOTBALL_KEY||'',lastSync:0};fs.writeFileSync(DBF,JSON.stringify(d,null,2));return d}
   return JSON.parse(fs.readFileSync(DBF,'utf8'));
 }
 const writeDB=d=>fs.writeFileSync(DBF,JSON.stringify(d,null,2));
@@ -41,10 +31,6 @@ const vTok=t=>{if(!t||!t.includes('.'))return null;const[b,s]=t.split('.');retur
 const gUsr=(q,db)=>{const d=vTok((q.headers.authorization||'').replace('Bearer ',''));return d?db.users.find(u=>u.id===d.id)||null:null};
 const isAdm=(q,s,n)=>q.headers['x-admin-pass']===ADM?n():s.status(401).json({error:'Mot de passe admin invalide'});
 
-app.post('/api/register',(q,s)=>{const{name,contact,password}=q.body;if(!name||!contact||!password)return s.status(400).json({error:'Champs requis'});const db=readDB();if(db.users.find(u=>u.contact===contact))return s.status(409).json({error:'Compte existant'});const u={id:Date.now(),name,contact,passwordHash:hp(password),plan:'GRATUIT'};db.users.push(u);writeDB(db);s.json({token:sTok({id:u.id}),user:{id:u.id,name:u.name,contact:u.contact,plan:u.plan}})});
-app.post('/api/login',(q,s)=>{const{contact,password}=q.body,db=readDB(),u=db.users.find(x=>x.contact===contact&&x.passwordHash===hp(password));if(!u)return s.status(401).json({error:'Identifiants invalides'});s.json({token:sTok({id:u.id}),user:{id:u.id,name:u.name,contact:u.contact,plan:u.plan}})});
-app.get('/api/state',(q,s)=>{const db=readDB(),u=gUsr(q,db),adm=q.headers['x-admin-pass']===ADM,plan=adm?'ELITE':(u?u.plan:'GRATUIT'),paid=plan!=='GRATUIT';s.json({user:u?{id:u.id,name:u.name,contact:u.contact,plan:u.plan}:null,plan,matches:db.matches.map(m=>(m.vip&&!paid)?{...m,tip:'🔒 Réservé VIP',exact:'🔒 VIP',locked:true}:m),trading:db.trading})});
-
 async function apiFb(ep,key){const j=await fetch(`https://v3.football.api-sports.io/${ep}`,{headers:{'x-apisports-key':key}}).then(r=>r.json());if(j.errors&&Object.keys(j.errors).length)throw new Error(Object.values(j.errors).join(', '));return j.response||[]}
 
 async function runImport(db,key){
@@ -52,19 +38,24 @@ async function runImport(db,key){
   let all=await apiFb(`fixtures?date=${today}`,key);
   let ns=all.filter(f=>['NS','1H','HT','2H'].includes(f.fixture.status.short));
   if(ns.length<4){const t2=await apiFb(`fixtures?date=${tom}`,key);ns=ns.concat(t2.filter(f=>f.fixture.status.short==='NS'))}
-  const top=[2,3,39,140,135,78,61,88,94],picks=[...ns.filter(f=>top.includes(f.league.id)),...ns.filter(f=>!top.includes(f.league.id))].slice(0,8);
-  if(picks.length) db.matches=db.matches.filter(m=>!m.demo&&m.id>7&&(!m.matchDate||m.matchDate>=yest));
+  const top=[2,3,39,140,135,78,61,88,94],picks=[...ns.filter(f=>top.includes(f.league.id)),...ns.filter(f=>!top.includes(f.league.id))].slice(0,5);
+  db.matches=db.matches.filter(m=>!m.matchDate||m.matchDate>=yest);
   let added=0;
   for(const f of picks){
     if(db.matches.some(m=>m.fixtureId===f.fixture.id))continue;
     let tip='Plus de 1.5 Buts',exact='2 - 1',rule='OVER_1_5',odd=1.65;
     try{const pr=(await apiFb(`predictions?fixture=${f.fixture.id}`,key))[0]?.predictions;if(pr){tip=pr.advice||tip;if(pr.winner?.id===f.teams.home.id){rule=pr.win_or_draw?'HOME_OR_DRAW':'HOME';exact='2 - 1';odd=1.78}else if(pr.winner?.id===f.teams.away.id){rule=pr.win_or_draw?'AWAY_OR_DRAW':'AWAY';exact='1 - 2';odd=1.95}}}catch{}
-    const hh=new Date(f.fixture.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),md=f.fixture.date.split('T')[0];
-    db.matches.unshift({id:Date.now()+added,fixtureId:f.fixture.id,matchDate:md,sport:'Football',league:`${f.league.name} • ${hh}`,home:f.teams.home.name,away:f.teams.away.name,tip,rule,odd,exact,finalScore:'En attente',status:'En cours',vip:added%2===1});
+    const hh=new Date(f.fixture.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    db.matches.unshift({id:Date.now()+added,fixtureId:f.fixture.id,matchDate:f.fixture.date.split('T')[0],sport:'Football',league:`${f.league.name} • ${hh}`,home:f.teams.home.name,away:f.teams.away.name,tip,rule,odd,exact,finalScore:'En attente',status:'En cours',vip:added%2===1});
     added++;
   }
   writeDB(db);return added;
 }
+
+let bootTried=false;
+app.post('/api/register',(q,s)=>{const{name,contact,password}=q.body;if(!name||!contact||!password)return s.status(400).json({error:'Champs requis'});const db=readDB();if(db.users.find(u=>u.contact===contact))return s.status(409).json({error:'Compte existant'});const u={id:Date.now(),name,contact,passwordHash:hp(password),plan:'GRATUIT'};db.users.push(u);writeDB(db);s.json({token:sTok({id:u.id}),user:{id:u.id,name:u.name,contact:u.contact,plan:u.plan}})});
+app.post('/api/login',(q,s)=>{const{contact,password}=q.body,db=readDB(),u=db.users.find(x=>x.contact===contact&&x.passwordHash===hp(password));if(!u)return s.status(401).json({error:'Identifiants invalides'});s.json({token:sTok({id:u.id}),user:{id:u.id,name:u.name,contact:u.contact,plan:u.plan}})});
+app.get('/api/state',async(q,s)=>{const db=readDB(),k=db.apiFootballKey||process.env.APIFOOTBALL_KEY;if(!db.matches.length&&!bootTried&&k){bootTried=true;try{await runImport(db,k)}catch{}}const u=gUsr(q,db),adm=q.headers['x-admin-pass']===ADM,plan=adm?'ELITE':(u?u.plan:'GRATUIT'),paid=plan!=='GRATUIT';s.json({user:u?{id:u.id,name:u.name,contact:u.contact,plan:u.plan}:null,plan,matches:db.matches.map(m=>(m.vip&&!paid)?{...m,tip:'🔒 Réservé VIP',exact:'🔒 VIP',locked:true}:m),trading:db.trading})});
 
 app.post('/api/admin/config',isAdm,(q,s)=>{const db=readDB();if(q.body.apiFootballKey!==undefined)db.apiFootballKey=q.body.apiFootballKey.trim();writeDB(db);s.json({ok:true})});
 app.post('/api/admin/football/import',isAdm,async(q,s)=>{const db=readDB(),key=db.apiFootballKey||process.env.APIFOOTBALL_KEY;if(!key)return s.status(400).json({error:'Ajoutez votre clé API-Football.'});try{const added=await runImport(db,key);s.json({ok:true,added})}catch(e){s.status(500).json({error:e.message})}});
@@ -91,8 +82,4 @@ app.patch('/api/admin/matches/:id',isAdm,(q,s)=>{const db=readDB(),m=db.matches.
 app.delete('/api/admin/matches/:id',isAdm,(q,s)=>{const db=readDB();db.matches=db.matches.filter(x=>x.id!==Number(q.params.id));writeDB(db);s.json({ok:true})});
 app.post('/api/admin/trading',isAdm,(q,s)=>{const db=readDB();db.trading.unshift(q.body);writeDB(db);s.status(201).json(q.body)});
 
-app.listen(PORT,async()=>{
-  console.log('SignalPro port '+PORT);
-  const k=process.env.APIFOOTBALL_KEY;
-  if(k){const db=readDB();if(db.matches.every(m=>m.demo||m.id<=7))try{await runImport(db,k)}catch{}}
-});
+app.listen(PORT,()=>console.log('SignalPro port '+PORT));
